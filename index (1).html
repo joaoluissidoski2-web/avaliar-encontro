@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boletim do encontro</title>
+<meta name="claude:search" content="Boletim fofo para avaliar um encontro, com notas em corações, termômetro do amor e escolha do próximo passeio. A resposta é enviada pelo WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffd9e2;--card:#fff8f9;--ink:#4a1030;--rosa:#d6336c;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2b0a1c;--card:#45142f;--ink:#ffe6ee;--rosa:#ff7aa8;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#2b0a1c;--card:#45142f;--ink:#ffe6ee;--rosa:#ff7aa8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 Quicksand,sans-serif;text-align:center}
+main{max-width:560px;margin:auto;padding:36px 18px}
+h1,h2{font-family:'Lobster Two',cursive;color:var(--rosa);line-height:1.2;margin:0 0 10px}
+h1{font-size:2.6rem}
+section{background:var(--card);border-radius:28px;padding:22px 16px;margin:22px 0}
+button,.enviar{font:700 1rem Quicksand,sans-serif;color:var(--ink);background:transparent;border:2px solid var(--rosa);border-radius:99px;padding:10px 16px;margin:5px;cursor:pointer}
+button.on{background:var(--rosa);color:var(--card)}
+.cor button{border:0;padding:2px;margin:0;font-size:1.8rem;background:none;filter:grayscale(1);opacity:.4}
+.cor button.on{filter:none;opacity:1}
+input[type=range]{width:100%;accent-color:var(--rosa)}
+textarea{width:100%;min-height:90px;border-radius:16px;border:2px solid var(--rosa);padding:12px;font:inherit;background:var(--card);color:var(--ink)}
+.enviar{display:inline-block;background:var(--rosa);color:var(--card);text-decoration:none;padding:14px 26px}
+.chuva{position:fixed;top:-40px;font-size:1.6rem;pointer-events:none;animation:cai 3s linear forwards}
+@keyframes cai{to{transform:translateY(110vh)}}
+</style>
+</head>
+<body>
+<main>
+<h1>Querida Bianca,</h1>
+<p>o João quer saber o que você achou 💗<br>Seja sincera (mas com carinho).</p>
+<section id="notas"><h2>Dê suas notas</h2></section>
+<section><h2>Termômetro do amor</h2>
+<input type="range" id="termo" min="0" max="3" value="1" aria-label="Termômetro do amor">
+<p id="termoTxt"></p></section>
+<div id="escolhas"></div>
+<section><h2>Quer deixar um recadinho?</h2><textarea id="recado" placeholder="Escreva aqui…" aria-label="Recadinho"></textarea></section>
+<section><h2>Certificado</h2>
+<p>Certifico que o <b>jantar estava perfeito</b>.</p>
+<button id="aprovar">Assinar certificado 🏆</button></section>
+<a class="enviar" id="enviar" target="_blank" rel="noopener" href="https://wa.me/">Enviar minha avaliação 💌</a>
+<p>Depois é só escolher o João no WhatsApp e apertar enviar.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id),r={};
+function el(tag,txt,pai){const e=document.createElement(tag);e.textContent=txt;pai.appendChild(e);return e}
+['O lugar','A comida','A companhia','O look do João'].forEach(n=>{
+ el('div',n,$('notas'));
+ const d=el('div','',$('notas'));d.className='cor';
+ for(let i=1;i<=5;i++){const b=el('button','❤️',d);b.setAttribute('aria-label',n+': '+i+' de 5');
+  b.onclick=()=>{r[n]=i+'/5';[...d.children].forEach((c,j)=>c.classList.toggle('on',j<i));monta()}}
+});
+[['Melhor momento',['A conversa 💬','A comida 🍝','O beijo 😘','A surpresa 🎁','Tudo!']],
+ ['Carinha da noite',['🥱','🙂','🥰','🤩']],
+ ['Vai ter repeteco?',['Sim','Com certeza!']],
+ ['Próximo encontro',['Cinema 🎬','Piquenique 🧺','Jantar em casa 🕯️','Passeio surpresa ✨']]
+].forEach(([t,ops])=>{
+ const s=el('section','',$('escolhas'));el('h2',t,s);
+ ops.forEach(o=>{const b=el('button',o,s);b.onclick=()=>{r[t]=o;s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));monta()}})
+});
+const niveis=['Foi ok 🙂','Gostei bastante 😊','Amei demais 🥰','Quero casar 💍'];
+function monta(){
+ $('termoTxt').textContent=niveis[$('termo').value];
+ let m='Oi, João! Minha avaliação do encontro:\n';
+ for(const k in r)m+=`\n${k}: ${r[k]}`;
+ m+='\nTermômetro do amor: '+niveis[$('termo').value];
+ if($('recado').value.trim())m+='\nRecadinho: '+$('recado').value.trim();
+ $('enviar').href='https://wa.me/?text='+encodeURIComponent(m);
+}
+$('termo').oninput=$('recado').oninput=monta;
+$('aprovar').onclick=e=>{
+ r['Certificado']='O jantar estava perfeito 🏆';e.target.classList.add('on');e.target.textContent='Assinado! 🏆';monta();
+ for(let i=0;i<30;i++){const h=el('span','💖',document.body);h.className='chuva';h.style.left=Math.random()*95+'vw';h.style.animationDelay=Math.random()+'s';setTimeout(()=>h.remove(),4500)}
+};
+monta();
+</script>
+</body>
+</html>
